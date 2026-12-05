@@ -1,0 +1,28 @@
+{
+  "manifest_version": 3,
+  "name": "Visibility & Focus Disabler",
+  "version": "1.0.0",
+  "description": "Подменяет Page Visibility API и блокирует события blur/focus, чтобы вкладка всегда считалась активной.",
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "{8f3a9c12-4b7d-4e1a-9c2f-7d8e1b2a3c4d}",
+      "strict_min_version": "128.0",
+      "data_collection_permissions": {
+        "required": ["none"]
+      }
+    }
+  },
+  "icons": {
+    "48": "icon-48.png",
+    "96": "icon-96.png"
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["inject.js"],
+      "run_at": "document_start",
+      "world": "MAIN",
+      "all_frames": true
+    }
+  ]
+}
